@@ -5,11 +5,9 @@
     "number_of_offspring": 2,
     "population_size": 50,
     "crossover_signal": 3,
+    "benchmark": "F1",
     "chromosome_length": 5,
     "seed": 2354,
-    "optimum_fitness": 0.0,
     "target_error": 1e-6,
-    "lower_bound": -1.0,
-    "upper_bound": 1.0,
     "adaptive_mutation": true
 }
