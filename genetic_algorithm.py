@@ -26,10 +26,11 @@ class GeneticAlgorithm:
         seed: int | None = None,
         optimum_fitness: float = 0.0,
         target_error: float = 0.0,
-        lower_bound: float = -1.0,
-        upper_bound: float = 1.0,
+        lower_bound: float | None = -1.0,
+        upper_bound: float | None = 1.0,
         objective: Callable[[Chromosome], float] | None = None,
         adaptive_mutation: bool = False,
+        initial_range: tuple[float, float] | None = None,
     ):
         if evaluation_budget < population_size:
             raise ValueError("evaluation_budget must cover the initial population")
@@ -48,6 +49,7 @@ class GeneticAlgorithm:
         self.target_error = target_error
         self.lower_bound = lower_bound
         self.upper_bound = upper_bound
+        self.initial_range = initial_range if initial_range is not None else (lower_bound, upper_bound)
         self.evaluation_budget = evaluation_budget
         self.objective = objective if objective is not None else self._default_sphere_fitness
         self.evaluations = 0
@@ -61,9 +63,10 @@ class GeneticAlgorithm:
 
     def _initialise_population(self):
         """Initialise the population with random individuals."""
+        initial_lower, initial_upper = self.initial_range
         for _ in range(self.population_size):
             chromosome = tuple(
-                self.rng.uniform(self.lower_bound, self.upper_bound)
+                self.rng.uniform(initial_lower, initial_upper)
                 for _ in range(self.chromosome_length)
             )
             self.current_population.append(chromosome)
@@ -138,7 +141,8 @@ class GeneticAlgorithm:
         for gene in individual:
             if self.rng.random() < self.mutation_rate:
                 gene += self.rng.uniform(-self.mutation_step, self.mutation_step)
-                gene = min(self.upper_bound, max(self.lower_bound, gene))
+                if self.lower_bound is not None and self.upper_bound is not None:
+                    gene = min(self.upper_bound, max(self.lower_bound, gene))
             mutated_individual.append(gene)
 
         return tuple(mutated_individual)

@@ -1,3 +1,5 @@
+from math import isfinite
+
 import opfunu.cec_based.cec2005 as cec
 from numpy import asarray
 from config import Config
@@ -33,6 +35,13 @@ benchmark_set = {
 
 def configure_ga(config: Config) -> GeneticAlgorithm:
     benchmark: cec.CecBenchmark = benchmark_set[config.benchmark](ndim=config.chromosome_length)
+    initial_lower, initial_upper = float(benchmark.lb[0]), float(benchmark.ub[0])
+    if not (isfinite(initial_lower) and isfinite(initial_upper) and initial_lower < initial_upper):
+        raise ValueError(f"{config.benchmark} must provide a finite, ordered initial range")
+
+    initial_range = (initial_lower, initial_upper)
+    # CEC 2005 specifies initialisation ranges but no search bounds for F7 and F25.
+    lower_bound, upper_bound = (None, None) if config.benchmark in ["F7", "F25"] else initial_range
 
     def objective(chromosome):
         return benchmark.evaluate(asarray(chromosome))
@@ -48,8 +57,9 @@ def configure_ga(config: Config) -> GeneticAlgorithm:
         seed=config.seed,
         optimum_fitness=float(benchmark.f_global),
         target_error=config.target_error,
-        lower_bound=float(benchmark.lb[0]),
-        upper_bound=float(benchmark.ub[0]),
+        lower_bound=lower_bound,
+        upper_bound=upper_bound,
+        initial_range=initial_range,
         objective=objective,
         evaluation_budget=config.evaluation_budget,
         adaptive_mutation=config.adaptive_mutation,
