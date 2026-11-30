@@ -36,6 +36,7 @@ class GeneticAlgorithm:
             raise ValueError("evaluation_budget must cover the initial population")
         self.crossover_rate = crossover_rate
         self.mutation_rate = mutation_rate
+        self.initial_mutation_rate = mutation_rate
         self.mutation_step = mutation_step
         self.adaptive_mutation = adaptive_mutation
         self.last_improvement_generation = 0
@@ -122,7 +123,13 @@ class GeneticAlgorithm:
         # Scaled sigmoid rule
         sigmoid = 1 / (1 + math.exp(-k * x))
 
-        self.mutation_rate = 2 * (sigmoid - 0.5)
+        adaptive_rate = 2 * (sigmoid - 0.5)
+
+        # Use fixed mutation probability as the minimum
+        self.mutation_rate = (
+            self.initial_mutation_rate
+            + (1 - self.initial_mutation_rate) * adaptive_rate
+        )
 
 
     def _apply_mutation(self, individual: Chromosome) -> Chromosome:
