@@ -118,7 +118,7 @@ class GeneticAlgorithm:
         x = generation - self.last_improvement_generation
 
         # Scaling factor
-        k = 0.05
+        k = 0.01
 
         # Scaled sigmoid rule
         sigmoid = 1 / (1 + math.exp(-k * x))
