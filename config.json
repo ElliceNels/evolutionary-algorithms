@@ -7,5 +7,5 @@
     "crossover_signal": 3,
     "target_error": 1e-6,
     "evaluations_per_variable": 10000,
-    "adaptive_mutation": true
+    "adaptive_mutation": false
 }

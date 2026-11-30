@@ -256,6 +256,7 @@ class GeneticAlgorithm:
             generation += 1
 
         report = {
+            "adaptive_mutation": self.adaptive_mutation,
             "best_chromosome": self.best_chromosome,
             "best_fitness": self.best_fitness,
             "best_error": self.get_error(self.best_fitness),
@@ -267,7 +268,6 @@ class GeneticAlgorithm:
             "initial_population": initial_population,
             "final_population": self.get_population().copy(),
             "generations": generations,
-            "adaptive_mutation": self.adaptive_mutation,
         }
         if save_report:
             path = Path(report_path)
