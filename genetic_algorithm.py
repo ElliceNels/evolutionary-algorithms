@@ -116,23 +116,14 @@ class GeneticAlgorithm:
         # Generations without improvement
         x = generation - self.last_improvement_generation
 
-        # Adaptive mutation parameters
-        k = 0.05 #scaling factor
-        min_mutation_rate = 0.01
-        max_mutation_rate = 0.20
+        # Scaling factor
+        k = 0.05
 
-        # Sigmoid rule
+        # Scaled sigmoid rule
         sigmoid = 1 / (1 + math.exp(-k * x))
 
-        # Normalise sigmoid to [0, 1]
-        adaptive_rate = 2 * (sigmoid - 0.5)
+        self.mutation_rate = 2 * (sigmoid - 0.5)
 
-        # Scale mutation rate to the defined boundaries
-        self.mutation_rate = (
-            min_mutation_rate
-            + (max_mutation_rate - min_mutation_rate)
-            * adaptive_rate
-        )
 
     def _apply_mutation(self, individual: Chromosome) -> Chromosome:
         """Perturb each selected gene by a bounded uniform offset."""
