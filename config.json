@@ -4,7 +4,7 @@
     "mutation_step": 0.3,
     "number_of_offspring": 2,
     "population_size": 50,
-    "crossover_signal": 3,
+    "crossover_signal": 5,
     "target_error": 1e-6,
     "evaluations_per_variable": 10000,
     "adaptive_mutation": false
