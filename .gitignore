@@ -219,4 +219,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-/reports/
+/reports/*
+!/reports/final_run_adaptive/
+!/reports/final_run_fixed/
+
+/results/*
+!/results/final_run_fixed_v_final_run_adaptive/

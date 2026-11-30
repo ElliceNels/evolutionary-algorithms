@@ -1,9 +1,11 @@
 """Compare two different GA run folders."""
 
 import json
+from bisect import bisect_right
 from collections import defaultdict
 from pathlib import Path
 from statistics import fmean, stdev
+import matplotlib.pyplot as plt
 
 import numpy as np
 import pandas as pd
@@ -20,6 +22,8 @@ class RunComparator:
         group_keys = self.groups_keys_1.keys() | self.groups_keys_2.keys()
         self.all_benchmarks = sorted({benchmark for benchmark, _ in group_keys}, key=lambda name: int(name[1:]))
         self.all_variable_counts = sorted({variables for _, variables in group_keys})
+        self.output_parent_folder = Path("results") / f"{self.run_name1}_v_{self.run_name2}"
+        self.output_parent_folder.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
     def _load_groups_keys(run_folder):
@@ -64,6 +68,33 @@ class RunComparator:
 
         return summarize(reports[0]), summarize(reports[1])
 
+    def _get_group_convergence(self, groups, benchmark, variable_count) -> dict[int, float]:
+        """Return mean best-so-far error at up to 100 evenly spaced evaluation checkpoints."""
+        reports = self._load_group_values(groups, benchmark, variable_count)
+        budget = reports[0]["evaluation_budget"]
+        if any(report["evaluation_budget"] != budget for report in reports):
+            raise ValueError(f"{benchmark}/{variable_count}: seed reports have different evaluation budgets")
+
+        seed_traces = [
+            (
+                [row["evaluations"] for row in report["generations"]],
+                [row["best_so_far_error"] for row in report["generations"]],
+            )
+            for report in reports
+        ]
+        first_shared_evaluation = max(evaluations[0] for evaluations, _ in seed_traces)
+        checkpoint_count = min(100, budget)
+        convergence = {}
+        for index in range(1, checkpoint_count + 1):
+            checkpoint = index * budget // checkpoint_count
+            if checkpoint < first_shared_evaluation:
+                continue
+            convergence[checkpoint] = fmean(
+                errors[bisect_right(evaluations, checkpoint) - 1]
+                for evaluations, errors in seed_traces
+            )
+        return convergence
+
     def make_solution_quality_table(self) -> pd.DataFrame:
         """Create a table comparing solution quality metrics for each benchmark and variable count."""
         metrics = ()
@@ -83,12 +114,46 @@ class RunComparator:
         ])
 
         table = pd.DataFrame(rows, columns=columns)
-        table.to_csv("solution_quality.csv", index=False, na_rep="")
+        table.to_csv(self.output_parent_folder / "solution_quality.csv", index=False, na_rep="")
         return table
+
+    def make_covergence_graph(self):
+        """Create one convergence image per benchmark."""
+        runs = ((self.run_name1, self.groups_keys_1), (self.run_name2, self.groups_keys_2))
+        for benchmark in self.all_benchmarks:
+            variable_counts = [
+                variables for variables in self.all_variable_counts
+                if any((benchmark, variables) in groups for _, groups in runs)
+            ]
+            figure, axes = plt.subplots(
+                1, len(variable_counts), figsize=(5 * len(variable_counts), 5),
+                squeeze=False, layout="constrained",
+            )
+            figure.suptitle(f"Convergence for {benchmark}")
+
+            for axis, variables in zip(axes[0], variable_counts):
+                for name, groups in runs:
+                    if (benchmark, variables) in groups:
+                        convergence = self._get_group_convergence(groups, benchmark, variables)
+                        axis.plot(
+                            list(convergence), list(convergence.values()),
+                            label=name, marker="o", markersize=3,
+                        )
+                axis.set(
+                    title=f"{variables} variables",
+                    xlabel="Function evaluations",
+                    ylabel="Mean best-so-far error",
+                )
+                axis.legend()
+                axis.grid(True)
+
+            figure.savefig(self.output_parent_folder / f"convergence_{benchmark}.png")
+            plt.close(figure)
 
 if __name__ == "__main__":
     run_1 = "reports/run_fbab"
     run_2 = "reports/run_cabf"
 
     rc = RunComparator(run_1, run_2)
-    print(rc.make_solution_quality_table())
+    rc.make_solution_quality_table()
+    rc.make_covergence_graph()
