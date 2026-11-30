@@ -50,5 +50,5 @@ class SetRunner:
 
     @staticmethod
     def _generate_report_name(run_name: str, benchmark: str, seed: int, chromosome_length: int) -> str:
-        return f"reports/run_{run_name}/{benchmark}/{chromosome_length}_genes-seed_{seed}.json"
+        return f"reports/run_{run_name}/{benchmark}/{chromosome_length}_genes/seed_{seed}.json"
 
