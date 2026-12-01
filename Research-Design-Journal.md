@@ -11,21 +11,25 @@
 
 ### Current Working Research Question(s)
 
-> *Last Updated: [17/11/2026]* \* Does adaptive mutation improve the convergence speed and solution quality of Genetic Algorithms compared to fixed mutation strageties in continuous optimization problems?
+> *Last Updated: [17/11/2026]* \* Does adaptive mutation improve the convergence speed and solution quality of Genetic Algorithms compared to fixed mutation strategies in continuous optimization problems?
 
 ### The Pivot Log
 
-Document any major changes in direction here. (e.g., *"Switched from quantitative survey to qualitative interviews because sample access fell through on 15/10/2026"*).
 
 | Date | Previous Direction | New Direction | Reason for Pivot / Academic Justification |
 |:-----------------|:-----------------|:-----------------|:-----------------|
-|  |  |  |  |
+| 29/11/2026 | Use a pure sigmoid function as per Kanwal et al. (2013) to determine the mutation rate for the adaptive mutation strategy. | Add a scaling factor of 0.01, also add boundary handling within the sigmoid function. | The scaling factor was added to control how quickly the mutation rate increases, pilot testing revealed that the mutation rate often increases to 100% very quickly and remains there, leaning too much towards exploration and not enough to exploitation. We also added boundary handling (lower bound) to prevent low mutation rate, particularly in the early generations. |
 
 ------------------------------------------------------------------------
 
-## 2. Critical Source Evaluation Log
+## 2. Literature Review Methodology
 
-Do not just copy and paste citations. For every core paper that shapes your final Introduction, document your active reading process here. Also note papers that looked promising but you decided, on review, to exclude them. Note reasons for exclusion.
+We started our literature review by creating a list of topics we needed to research, such as mutation strategies, benchmark functions and performance evaluation metrics. We then used Google Scholar and Science Direct to find relevant academic papers by searching for keywords related to each topic. For each paper, we first read the abstract to see whether it covered what we were looking for. If it seemed relevant, we examined the paper in more detail and decided whether it would be useful for our project. Papers that provided relevant information were added to our research journal, while those that did not were discarded.
+
+------------------------------------------------------------------------
+
+## 3. Critical Source Evaluation Log
+
 
 ### Paper 1: Mutations in GAs
 
@@ -34,7 +38,7 @@ Deb, K. and Deb, D. (n.d.) ‘Analyzing Mutation Schemes for Real-Parameter Gene
 - **Why did you select this paper?**
 It provides a clear explanation of mutation as a single-parent variation operator and discusses how mutation maintains diversity in genetic algorithms.
 - **Key Findings & Methodology:** 
-In a GA, mutation operates on one chromosone and changes one or more genes to maintain diversity and enable exploration. In a binary GA, this is typically a bit flip whereas in a real-coded GA, it is usually a small numerical operation (e.g. add/subtract), commonly drawn from a Gaussian distribution.
+In a GA, mutation operates on one chromosome and changes one or more genes to maintain diversity and enable exploration. In a binary GA, this is typically a bit flip whereas in a real-coded GA, it is usually a small numerical operation (e.g. add/subtract), commonly drawn from a Gaussian distribution.
 - **Limitations/Weaknesses Identified:**
 The paper explains mutation conceptually but doesn't provide a direct experimental comparison between fixed and adaptive mutation rates.
 - **Direct Connection to *Your* Project:** 
@@ -63,7 +67,7 @@ The paper explains how GE represents solutions and applies mutation.
 - **Key Findings & Methodology:**
 In GE, an individual is represented as a chromosome of binary values or codons. Mutation randomly flips individual bits with a predefined mutation probability. The mutated chromosome is then mapped through a context-free grammar to generate a program or expression. Mutation therefore changes the genotype, but its effect on the final program depends on the grammar-mapping process.
 - **Limitations/Weaknesses Identified:**
-The paper covers how mutations are done in GEs but doesn't provide additonal evidence for this projects hypothesis. 
+The paper covers how mutations are done in GEs but doesn't provide additional evidence for this projects hypothesis. 
 - **Direct Connection to *Your* Project:**
 This paper establishes the baseline definition of GE mutation needed for the project. 
 
@@ -79,9 +83,9 @@ Deterministic mutation: the mutation parameters follows a preset schedule, such 
 Adaptive mutation: the mutation parameters changes in response to search feedback, such as stagnation or low population diversity.
 Self-adaptive mutation: each individual carries its own mutation parameters.
 - **Limitations/Weaknesses Identified:**
-The paper is a conceptual survey rather than an empirical study of mutation strategies. It does not directly compare the four mutation-control approaches on continuous optimisation benchmarks, so it should be used to establish definitions as apposed to provide evidence. 
+The paper is a conceptual survey rather than an empirical study of mutation strategies. It does not directly compare the four mutation-control approaches on continuous optimisation benchmarks, so it should be used to establish definitions as opposed to provide evidence. 
 - **Direct Connection to *Your* Project:**
-This paper clearly explains all the independent variable that can be used in this research project. 
+This paper clearly explains all the independent variables that can be used in this research project. 
 
 ### Paper 5: Fitness based adaptive mutation
 
@@ -101,14 +105,14 @@ This paper is useful as an example of an adaptive mutation.
 - **Full IEEE/APA Citation:**
 Kanwal, M.S., Ramesh, A.S., and Huang, L.A. (2013) ‘A novel pseudoderivative-based mutation operator for real-coded adaptive genetic algorithms’, F1000Research, 2, 139, available: https://doi.org/10.12688/f1000research.2-139.v2.
 - **Why did you select this paper?**
-Explains another adaptive mutation method and directly compares an adaptive mutation rate with fixed mutation rates. Therefore it is relevant to this project. 
+It directly compares adaptive and fixed mutation rates in a GA and provides explanations for each. It examines both how often the algorithm finds the optimum and how many generations it takes, making it closely related to our research question. 
 - **Key Findings & Methodology:**
-The paper proposes an adaptive mutation rate based on the derivative of fitness with respect to generations. When fitness remains unchanged across generations, the algorithm is considered to be stagnating at a local optimum, hence the mutation rate is then increased to add randomness and help the population escape. The study compares the adaptive GA against GAs using fixed mutation rates.
+The paper proposes an adaptive mutation rate based on the derivative of fitness with respect to generations. When fitness remains unchanged across generations, the algorithm is considered to be stagnating at a local optimum, hence the mutation rate is then increased to add randomness and help the population escape.
+The authors compare this approach with fixed mutation rates of 0% and 20% on the eight-queens problem and a continuous surface maximisation problem. On eight-queens, adaptive mutation achieves a 95.5% success rate compared with 53.5% for 20% fixed mutation, and a lower average generation count. However, on the continuous surface, both approaches achieve 100% success and show no statistically significant difference in convergence speed. A separate experiment tests the adaptive GA on Rastrigin against random search, hill climbing and Nelder–Mead, reporting greater success in finding the global minimum.
 - **Limitations/Weaknesses Identified:**
-The study is relatively small and uses a limited set of test problems, so its results may not generalise to all continuous optimisation problems.
+The study is relatively small and uses a limited set of test problems, so its results may not generalise to all continuous optimisation problems. The strongest improvement over fixed mutation occurs on eight-queens, which is a discrete problem. The continuous experiments use only two decision variables, limiting what they tell us about larger problems. Only two fixed rates are tested, and 0% provides no mutation at all, leaving many possible fixed settings unexplored. The Rastrigin experiment compares the adaptive GA with other search methods, so it cannot establish the effect of adapting mutation alone.
 - **Direct Connection to *Your* Project:**
-This is one of the most directly relevant papers for the project because it tests adaptive mutation in a real-coded GA and reports better performance than fixed mutation rates.
-
+This paper gives us a clear example of adapting mutation probability in response to stalled progress. Its mixed results show why we need to test both convergence speed and solution quality across several continuous functions. It also motivates comparing adaptation against several reasonable fixed rates. Our project can investigate whether the benefits hold across different landscapes and numbers of variables while keeping the rest of the GA consistent.
 
 ### Paper 7: Two-loop Real-coded genetic algorithm with Adaptive control of Mutation Step Sizes
 
@@ -155,7 +159,7 @@ This report helps us choose benchmark functions with different properties and ex
 - **Full IEEE/APA Citation:**
 Liu, K., Teng, Y., and Liu, F. (2025) ‘A study of gene expression programming algorithm for dynamically adjusting the parameters of genetic operators’, PLOS One, 20(6), e0321711, available: https://doi.org/10.1371/journal.pone.0321711.
 - **Why did you select this paper?**
-Provides a clear definiton of population diversity and how it is beneficial
+Provides a clear definition of population diversity and how it is beneficial
 - **Key Findings & Methodology:**
 "Population diversity measures the degree of variation among individuals in a population and is critical for maintaining the global search capability of the algorithm. A higher diversity means that the population contains more varied solutions, thereby increasing the probability of finding the global optimum." 
 - **Direct Connection to *Your* Project:**
@@ -198,7 +202,7 @@ The authors develop an evolutionary programming algorithm that combines large ra
 - **Limitations/Weaknesses Identified:**
 The main algorithm combines several techniques, so improvements in its overall performance cannot be attributed to mutation alone. Some comparisons use results reported in earlier papers, and the authors acknowledge estimating some values from published graphs. Although they discuss statistically significant differences, the statistical procedures receive limited explanation. The paper also provides no direct comparison of adaptive and fixed mutation within a GA.
 - **Direct Connection to *Your* Project:**
-The benchmark descriptions help us explain why different functions test different search difficulties. The operator comparisons also support keeping the rest of our GA consistent when changing the mutation strategy, so we can better identify its effect. Measuring progress against function evaluations gives us a way to compare convergence speed while accounting for computational work. The mixed results across problems reinforce the need to test whether adaptive mutation’s benefits depend on the function being optimised. It helps justify investigating when adaptive mutation improves performance, while my GA experiments will test whether those benefits hold in the chosen setup.
+The benchmark descriptions help us explain why different functions test different search difficulties. The operator comparisons also support keeping the rest of our GA consistent when changing the mutation strategy, so we can better identify its effect. Measuring progress against function evaluations gives us a way to compare convergence speed while accounting for computational work. The mixed results across problems reinforce the need to test whether adaptive mutation’s benefits depend on the function being optimised. It helps justify investigating when adaptive mutation improves performance, while our GA experiments will test whether those benefits hold in the chosen setup.
 
 ### Paper 14 — Average Convergence Rate / Chen & He (2021)
 
@@ -226,58 +230,33 @@ The experiments use quantum-inspired differential evolution, so the findings may
 - **Direct Connection to *Your* Project:**
 - This paper provides supporting evidence that changing mutation strength can affect convergence and solution quality. Its experiments that test the mutation rule separately from the monitoring framework also help show how individual changes can be evaluated. It encourages us to define our adaptive strategy clearly and distinguish a preset schedule from a rule that responds to progress or diversity. It also supports measuring computational effort alongside convergence, so we can judge whether any improvement justifies the extra work involved.
 
-### Paper 16: Pseudoderivative-Based Adaptive Mutation / Kanwal et al. (2013)
-
-- **Full IEEE/APA Citation:**
-Kanwal, M. S., Ramesh, A. S., & Huang, L. A. (2013). A novel pseudoderivative-based mutation operator for real-coded adaptive genetic algorithms (Version 2). F1000Research, 2, 139. https://doi.org/10.12688/f1000research.2-139.v2
-- **Why did you select this paper?**
-Because it directly compares adaptive and fixed mutation rates in a GA. It examines both how often the algorithm finds the optimum and how many generations it takes, making it closely related to our research question.
-- **Key Findings & Methodology:**
-The authors introduce a mutation rate that increases when the best fitness value stops improving. The longer the search remains stuck, the greater the chance of mutation, helping it explore other solutions. They compare this approach with fixed mutation rates of 0% and 20% on the eight-queens problem and a continuous surface maximisation problem. On eight-queens, adaptive mutation achieves a 95.5% success rate compared with 53.5% for 20% fixed mutation, and a lower average generation count. However, on the continuous surface, both approaches achieve 100% success and show no statistically significant difference in convergence speed. A separate experiment tests the adaptive GA on Rastrigin against random search, hill climbing and Nelder–Mead, reporting greater success in finding the global minimum.
-- **Limitations/Weaknesses Identified:**
-The strongest improvement over fixed mutation occurs on eight-queens, which is a discrete problem. The continuous experiments use only two decision variables, limiting what they tell us about larger problems. Only two fixed rates are tested, and 0% provides no mutation at all, leaving many possible fixed settings unexplored. The Rastrigin experiment compares the adaptive GA with other search methods, so it cannot establish the effect of adapting mutation alone.
-- **Direct Connection to *Your* Project:**
-This paper gives us a clear example of adapting mutation probability in response to stalled progress. Its mixed results show why we need to test both convergence speed and solution quality across several continuous functions. It also motivates comparing adaptation against several reasonable fixed rates. Our project can investigate whether the benefits hold across different landscapes and numbers of variables while keeping the rest of the GA consistent.
-
-### [Paper 2 Short Title / Author Year]
-
-- **Full IEEE/APA Citation:**
-- **Why did you select this paper?**
-- **Key Findings & Methodology:**
-- **Limitations/Weaknesses Identified:**
-- **Direct Connection to *Your* Project:**
-
-*(Duplicate this block as you discover new literature throughout the course)*
-
 ------------------------------------------------------------------------
 
-## 3. Generative AI & Digital Tool Transparency Log
+## 4. Generative AI & Digital Tool Transparency Log
 
 In line with academic integrity policies, any use of digital tools (AI search engines, LLMs, translation, or advanced editing software) to support your research process must be declared below. **Note: Using AI to write your final text from scratch is prohibited. Using tools for brainstorming, search, or copy-editing must be documented.**
 
 | Date | Tool Used (e.g., ChatGPT, Elicit, Claude) | Task Performed (e.g., Literature search, refining a sentence, brainstorming variables) | The Exact Prompt or Input Query Used | How you critically evaluated/modified the output before using it |
 |:--------------|:--------------|:--------------|:--------------|:--------------|
-|  |  |  |  |  |
+| 20/11/2026 | ChatGPT | Brainstorming research topic | "We are working on an EA project where we investigate mutation rates in GAs, what could a potential research question be for this project?" | Assessed if the research question was relevant to our project and if it was feasible. |
+| 24/11/2026 | ChatGPT | Understanding technical concepts | "What is an adaptive mutation in evolutionary algorithms and how does it work" | Compared the output to the papers in our literature review (i.e. Kanwal et al. (2013)) |
+| 27/11/2026 | ChatGPT | Proofreading | "Review these notes and tell me if they clearly describe our project or if we're missing anything" | Compared with the project spec and as a group determined what is necessary/feasible/relevant to our project. |
 
 ------------------------------------------------------------------------
 
-## 4. Weekly Activity & Reflection Logs
+## 5. Weekly Activity & Reflection Logs
 
 ### Week 01: Focus Area - Genetic Algorithms
 
 - **Activities Completed:**
 Learned about Genetic Algorithms in class and implemented our own GA
-- **Key Insights / Discoveries:**
-- **Obstacles Encountered & How You Overcame Them:**
 - **Plan for Next Week:**
 Learn about Genetic Programs
 
 ### Week 02: Focus Area - Genetic Programs
 
 - **Activities Completed:**
-Learned about Genetic Programs in class and modified oour existing GA to a GP
-- **Key Insights / Discoveries:**
-- **Obstacles Encountered & How You Overcame Them:**
+Learned about Genetic Programs in class and modified our existing GA to a GP
 - **Plan for Next Week:**
 Learn about Gramatical Evolutions
 
@@ -285,8 +264,6 @@ Learn about Gramatical Evolutions
 
 - **Activities Completed:**
 Learned about Gramatical Evolutions
-- **Key Insights / Discoveries:**
-- **Obstacles Encountered & How You Overcame Them:**
 - **Plan for Next Week:**
 Work on project
 
@@ -297,7 +274,7 @@ Selected adaptive mutation in genetic algorithms as our research topic and began
 - **Key Insights / Discoveries:**
 Identified the differences between fixed and adaptive mutation and the importance of balancing exploration and exploitation to avoid premature convergence. Identified relevant papers related to benchmarks, existing research. Also established some design decisions 
 - **Obstacles Encountered & How You Overcame Them:**
-Initially struggled to select a topic that would be relevant but also feasible within the timeframe we have, however an initial literature review helped us established a clear scope and research topic. 
+Initially struggled to select a topic that would be relevant but also feasible within the timeframe we have, however an initial literature review helped us establish a clear scope and research topic. 
 - **Plan for Next Week:**
 Work on presentation
 
@@ -316,6 +293,8 @@ Complete the code for the research and conduct the benchmark.
 ### Week 06: Focus Area - Software
 
 - **Activities Completed:**
+Implemented a GA as per the design presented in our presentation, added both fixed mutation and adaptive mutation strategies and included the CEC 2005 landscape benchmark. 
+Conducted pilot testing to determine suitable initial parameters. 
 - **Key Insights / Discoveries:**
 - **Obstacles Encountered & How You Overcame Them:**
 - **Plan for Next Week:**
