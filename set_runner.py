@@ -4,7 +4,7 @@ from pathlib import Path
 from secrets import token_hex
 from config import Config
 
-from ga_builder import GABuilder as gab
+from genetic_algorithm_builder import GABuilder as gab
 
 class SetRunner:
 
