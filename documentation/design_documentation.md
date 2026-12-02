@@ -3,6 +3,7 @@
 ## 1. Software Architecture
 
 ### 1.1 Component Structure Diagram
+<img width="589" height="305" alt="image" src="https://github.com/user-attachments/assets/0b99ec47-19cf-4ffe-bb6e-3b83f3f64181" />
 
 ### 1.2 Algorithm Flow Diagram
 
