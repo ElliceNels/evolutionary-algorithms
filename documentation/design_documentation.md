@@ -6,6 +6,8 @@
 <img width="589" height="305" alt="image" src="https://github.com/user-attachments/assets/0b99ec47-19cf-4ffe-bb6e-3b83f3f64181" />
 
 ### 1.2 Algorithm Flow Diagram
+<img width="1538" height="2874" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/92ffe7f9-3a1e-431a-bff2-c9c780172f5a" />
+
 
 ---
 
