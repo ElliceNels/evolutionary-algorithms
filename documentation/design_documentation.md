@@ -104,7 +104,11 @@ Before running our full benchmark experiments, we conducted pilot testing to ide
 
 ### 5.1 Pilot Testing
 
-We conducted several smaller experiments before running the full benchmark suite. This allowed us to observe how different parameter settings affected the behaviour of the GA.
+We conducted several smaller experiments before running the full benchmark suite. This allowed us to observe how different parameter settings affected the behaviour of the GA. The seeds used in this pilot were not used in the final evaluation.
+
+During this testing, we examined how population size, crossover probability, crossover point and mutation settings affected the performance of the genetic algorithm. Early F1 runs helped identify candidate settings, although a small set parameters changed together and those runs could not isolate individual effects. In the subsequent matched comparisons, a crossover point of 5 generally produced lower final error than a point of 3, and population 50 generally performed better than population 100. Reducing the crossover probability from 0.8 to 0.6 gave mixed results. We therefore selected a population of 50, a crossover probability of 0.8, a crossover point of 5, two offspring per mating, and a uniform mutation step of 0.3.
+
+We also tested the adaptive mutation schedule and found that resetting the probability to zero left mutation inactive for much of the F1 runs. Introducing a 20% reset baseline rate substantially reduced final error, while tests of a lower ceiling and a slower sigmoid produced results that varied by benchmark. For the final comparison, we retained a fixed mutation probability of 0.20 and an adaptive schedule with a 0.20 reset rate, k = 0.01, and a ceiling of 1.00. The pilot also showed why the final evaluation needed multiple benchmarks: fixed mutation led on F1 and F11, while the adaptive variant tested on F5 achieved lower final error on 17 of 25 matched seeds.
 
 ---
 
