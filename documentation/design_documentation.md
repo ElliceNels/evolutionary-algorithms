@@ -110,6 +110,27 @@ During this testing, we examined how population size, crossover probability, cro
 
 We also tested the adaptive mutation schedule and found that resetting the probability to zero left mutation inactive for much of the F1 runs. Introducing a 20% reset baseline rate substantially reduced final error, while tests of a lower ceiling and a slower sigmoid produced results that varied by benchmark. For the final comparison, we retained a fixed mutation probability of 0.20 and an adaptive schedule with a 0.20 reset rate, k = 0.01, and a ceiling of 1.00. The pilot also showed why the final evaluation needed multiple benchmarks: fixed mutation led on F1 and F11, while the adaptive variant tested on F5 achieved lower final error on 17 of 25 matched seeds.
 
+| Trial / run | Mutation mode and rate | Sigmoid `k` | Population | Crossover rate | Crossover point | Mutation step | Result checked |
+|---|---|---:|---:|---:|---:|---:|---|
+| Early F1 trial 1 | Fixed `0.01` | — | 5 | 0.8 | 3 | 0.3 | F1 10D, seed 2354: best error **14,435.37** |
+| Early F1 trial 2 | Fixed `0.30` | — | 100 | 0.2 | 3 | 0.2 | F1 10D, seed 2354: best error **1,291.29** |
+| Early F1 trial 3 | Fixed `0.30` | — | 100 | 0.2 | 5 | 0.2 | F1 10D, seed 2354: best error **19.65** |
+| `run_d875` | Fixed `0.20` | — | 50 | 0.8 | 3 | 0.3 | F1 10D: median final error **0.01563** across 25 seeds |
+| `run_7f1a` | Fixed `0.20` | — | 50 | 0.8 | 5 | 0.3 | F1 10D: median **0.01308**. Ranked first in **17/31** benchmark–dimension groups |
+| `run_cd97` | Adaptive `0.01–0.20` | 0.05 | 50 | 0.8 | 3 | 0.3 | F1 10D: median **3,398.03** |
+| `run_3368` | Adaptive `0.01–0.20` | 0.05 | 50 | 0.8 | 5 | 0.3 | F1 10D: median **2,508.77**. Beat `run_cd97` in **22/31** groups |
+| `run_b136` | Adaptive `0.01–0.20` | 0.05 | 100 | 0.8 | 5 | 0.3 | F1 10D: median **4,184.69**. Beat its fixed counterpart in **6/31** groups |
+| `run_d19d` | Fixed `0.20` | — | 100 | 0.8 | 5 | 0.3 | F1 10D: median **0.5865**. Beat population 50 in **10/31** fixed groups |
+| `run_cabf` | Adaptive `0.01–0.20` | 0.05 | 100 | 0.6 | 5 | 0.3 | F1 10D: median **4,014.74**. Rate `0.6` beat `0.8` in **13/31** adaptive groups |
+| `run_e022` | Fixed `0.20` | — | 100 | 0.6 | 5 | 0.3 | F1 10D: median **2.483**. Rate `0.6` beat `0.8` in **18/31** fixed groups |
+| `run_c5c2` | Adaptive `0.00–1.00` | 0.05 | 50 | 0.8 | 5 | 0.3 | F1 10D: median **2,429.00**. The typical run spent **57%** of offspring-producing generations at zero mutation |
+| `run_fbab` | Adaptive `0.20–1.00` | 0.05 | 50 | 0.8 | 5 | 0.3 | F1 10D: median **0.04270**. Beat the zero-reset variant on **25/25** seeds |
+| `adaptive-cap65-hkv1m_15` | Adaptive `0.20–0.65` | 0.05 | 50 | 0.8 | 5 | 0.3 | F1 10D: median **0.03495**. Beat the 100% ceiling on **17/25** seeds and fixed `0.20` on **0/25** |
+| `run_f445` | Adaptive `0.20–1.00` | 0.05 | 50 | 0.8 | 5 | 0.3 | F11 10D: median **9.015** versus **8.011** for fixed. Adaptive won **0/6** matched seeds |
+| `run_da59` | Adaptive `0.20–0.65` | 0.05 | 50 | 0.8 | 5 | 0.3 | F11 10D: median **9.145** versus **8.444** for fixed. Adaptive won **1/7** and split **3–3** against the 100% ceiling |
+| `run_0838` | Adaptive `0.20–1.00` | 0.02 | 50 | 0.8 | 5 | 0.3 | F11 10D: median **9.487** on the three seeds shared with `run_4e76` |
+| `run_4e76` | Adaptive `0.20–1.00` | 0.01 | 50 | 0.8 | 5 | 0.3 | F11 10D: median **8.962** on those same three seeds. Beat `k = 0.02` on **3/3** and fixed on **1/9** available pairs |
+| `run_3ee5` | Adaptive `0.20–1.00` | 0.01 | 50 | 0.8 | 5 | 0.3 | F5 10D: median **3,421.78** versus **3,574.02** for fixed. Adaptive won **17/25** seeds |
 ---
 
 ## 6. Experimental Design
