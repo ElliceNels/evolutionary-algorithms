@@ -1,79 +1,37 @@
 import json
 from csv import DictReader
 from pathlib import Path
+from secrets import token_hex
 from config import Config
 
 from genetic_algorithm_builder import GABuilder as gab
-from ga_builder import GABuilder as gab
-
 
 class SetRunner:
 
-    SEEDS_FILE = Path(__file__).resolve().parent / "seeds.csv"
-    CHROMOSOME_LENGTHS = [30]
+    SEEDS_FILE = Path(__file__).resolve().parent / "seeds" / "seeds.csv"
+    CHROMOSOME_LENGTHS = [10, 30, 50]
 
     def __init__(self):
         self.config = SetRunner._load_config("config.json")
 
-    def run_set(
-        self,
-        benchmark: str,
-        save_report: bool = False,
-        run_name: str = "final_run_fixed",
-    ) -> None:
+    def run_set(self, benchmark: str, save_report: bool = False, run_name: str = "") -> None:
 
         seeds = SetRunner._load_seeds(SetRunner.SEEDS_FILE)
 
         for chromosome_length in SetRunner.CHROMOSOME_LENGTHS:
             for index, seed in enumerate(seeds, start=1):
 
-                report_path = SetRunner._generate_report_name(
-                    run_name, benchmark, seed, chromosome_length
-                )
+                print(f"{benchmark}, {chromosome_length} genes: run {index}/{len(seeds)} (seed {seed})", flush=True)
+                ga = gab.configure_ga(self.config, benchmark, chromosome_length, seed)
+                report_path = SetRunner._generate_report_name(run_name, benchmark, seed, chromosome_length)
+                print(ga.run_evolution(save_report=save_report, report_path=report_path))
 
-                # Skip completed runs
-                if save_report and self._is_report_complete(
-                    report_path, chromosome_length
-                ):
-                    print(
-                        f"SKIPPING: {benchmark}, "
-                        f"{chromosome_length} genes: "
-                        f"run {index}/{len(seeds)} (seed {seed}) "
-                        f"- already completed",
-                        flush=True,
-                    )
-                    continue
+    def run_all_sets(self, save_report: bool = False) -> None:
+        run_name = token_hex(2)
 
-                print(
-                    f"RUNNING: {benchmark}, "
-                    f"{chromosome_length} genes: "
-                    f"run {index}/{len(seeds)} (seed {seed})",
-                    flush=True,
-                )
-
-                ga = gab.configure_ga(
-                    self.config, benchmark, chromosome_length, seed
-                )
-
-                print(
-                    ga.run_evolution(
-                        save_report=save_report,
-                        report_path=report_path,
-                    )
-                )
-
-    def run_all_sets(
-        self,
-        save_report: bool = False,
-        run_name: str = "final_run_fixed",
-    ) -> None:
-
+               
         for benchmark in gab.BENCHMARK_SET:
-            self.run_set(
-                benchmark,
-                save_report,
-                run_name=run_name,
-            )
+            self.run_set(benchmark, save_report, run_name=run_name)
 
     def _is_report_complete(
         self,
@@ -120,26 +78,18 @@ class SetRunner:
     @staticmethod
     def _load_seeds(path: Path) -> list[int]:
 
-        with path.open(
-            encoding="utf-8-sig", newline=""
-        ) as file:
-
+        with path.open(encoding="utf-8-sig", newline="") as file:
             rows = DictReader(file)
 
             if rows.fieldnames != ["seed"]:
-                raise ValueError(
-                    f"{path} must contain a single 'seed' column"
-                )
+                raise ValueError(f"{path} must contain a single 'seed' column")
 
             seeds = [int(row["seed"]) for row in rows]
 
         if not seeds or len(seeds) != len(set(seeds)):
-            raise ValueError(
-                f"{path} must contain a nonempty list "
-                "of distinct seeds"
-            )
+            raise ValueError(f"{path} must contain a nonempty list of distinct seeds")
+        return seeds   
 
-        return seeds
 
     @staticmethod
     def _load_config(file_path: str) -> Config:
@@ -150,14 +100,5 @@ class SetRunner:
         return Config(**config_data)
 
     @staticmethod
-    def _generate_report_name(
-        run_name: str,
-        benchmark: str,
-        seed: int,
-        chromosome_length: int,
-    ) -> str:
-
-        return (
-            f"reports/{run_name}/{benchmark}/"
-            f"{chromosome_length}_genes/seed_{seed}.json"
-        )
+    def _generate_report_name(run_name: str, benchmark: str, seed: int, chromosome_length: int) -> str:
+        return f"reports/run_{run_name}/{benchmark}/{chromosome_length}_genes/seed_{seed}.json"
