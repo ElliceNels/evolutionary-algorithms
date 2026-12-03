@@ -213,10 +213,6 @@ We initially planned to use the original sigmoid function from Kanwal et al. (20
 
 Our original design did not include a lower bound on the adaptive mutation probability. During implementation, we realised that this could result in very low mutation probabilities, particularly after an improvement in fitness or early generations. Therefore, we introduced a lower bound to ensure that mutation continues to occur.
 
-### 8.4 Results Visualisation
-
-We initially planned to generate several graphs showing different population fitness metrics throughout each run. We later decided to focus on convergence graphs and a combined solution quality table, as these relate more directly to our research question. The remaining population fitness metrics are still recorded and can be used for further analysis if necessary.
-
 ---
 
 ## 9. Design Limitations
