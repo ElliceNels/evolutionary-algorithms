@@ -4,11 +4,11 @@ from pathlib import Path
 from secrets import token_hex
 from config import Config
 
-from ga_builder import GABuilder as gab
+from genetic_algorithm_builder import GABuilder as gab
 
 class SetRunner:
 
-    SEEDS_FILE = Path(__file__).resolve().parent / "seeds.csv"
+    SEEDS_FILE = Path(__file__).resolve().parent / "seeds" / "seeds.csv"
     CHROMOSOME_LENGTHS = [10, 30, 50]
 
     def __init__(self):

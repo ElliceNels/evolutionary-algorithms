@@ -95,6 +95,17 @@ class RunComparator:
             )
         return convergence
 
+    def compare_best_errors(self, best_error_1, best_error_2):
+        """Compare two best errors and return the winner and the absolute difference."""
+        if best_error_1 is None or best_error_2 is None:
+            return None, np.nan
+        if best_error_1 < best_error_2:
+            return self.run_name1, abs(best_error_1 - best_error_2)
+        elif best_error_2 < best_error_1:
+            return self.run_name2, abs(best_error_1 - best_error_2)
+        else:
+            return "Tie", 0.0
+
     def make_solution_quality_table(self) -> pd.DataFrame:
         """Create a table comparing solution quality metrics for each benchmark and variable count."""
         metrics = ()
@@ -106,11 +117,16 @@ class RunComparator:
                 row = [benchmark, variables]
                 for stats in (stats_1, stats_2):
                     row.extend(float(value) if value is not None else np.nan for value in stats.values())
+                best_1, best_2 = stats_1["best_error"], stats_2["best_error"]
+                winner, diff = self.compare_best_errors(best_1, best_2)
+                row.extend([winner, diff])
                 rows.append(row)
         columns = pd.MultiIndex.from_tuples([
             ("Function", ""),
             ("Variables", ""),
             *((name, metric) for name in (self.run_name1, self.run_name2) for metric in metrics),
+            ("Best fitness winner", ""),
+            ("Best error difference", ""),
         ])
 
         table = pd.DataFrame(rows, columns=columns)
@@ -151,8 +167,8 @@ class RunComparator:
             plt.close(figure)
 
 if __name__ == "__main__":
-    run_1 = "reports/run_fbab"
-    run_2 = "reports/run_cabf"
+    run_1 = "reports/final_run_fixed"
+    run_2 = "reports/final_run_adaptive"
 
     rc = RunComparator(run_1, run_2)
     rc.make_solution_quality_table()
