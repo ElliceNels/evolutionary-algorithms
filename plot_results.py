@@ -3,14 +3,17 @@
 import json
 from bisect import bisect_right
 from collections import defaultdict
+from math import comb, isfinite
 from pathlib import Path
-from statistics import fmean, stdev
+from statistics import fmean, median, stdev
 import matplotlib.pyplot as plt
 
 import numpy as np
 import pandas as pd
 
 class RunComparator:
+
+    SIGNIFICANCE_LEVEL = 0.05
 
     def __init__(self, run_folder_1, run_folder_2):
         self.run_folder_1 = run_folder_1
@@ -133,6 +136,83 @@ class RunComparator:
         table.to_csv(self.output_parent_folder / "solution_quality.csv", index=False, na_rep="")
         return table
 
+    @staticmethod
+    def holm_adjust(p_values: list[float]) -> list[float]:
+        """Return Holm-adjusted p-values in the same order as the input."""
+        adjusted = [0.0] * len(p_values)
+        running_max = 0.0
+        # Adjust the smallest p-values first, then store them in their original positions.
+        indices = sorted(range(len(p_values)), key=p_values.__getitem__)
+        for rank, index in enumerate(indices):
+            correction = (len(p_values) - rank) * p_values[index]
+            # A later test cannot have a smaller adjusted p-value than an earlier one.
+            running_max = max(running_max, min(1.0, correction))
+            adjusted[index] = running_max
+        return adjusted
+
+    def make_significance_table(self, seed_count=25, *, exclude_groups=()) -> pd.DataFrame:
+        """Save paired sign tests with Holm correction across the included groups."""
+        columns = [
+            "Function", "Variables", "Run 1 wins", "Run 2 wins",
+            "Ties", "Median paired difference", "Raw p-value", "Holm-adjusted p-value",
+            "Significant winner",
+        ]
+        rows = []
+        excluded = set(exclude_groups)
+        shared_groups = (self.groups_keys_1.keys() & self.groups_keys_2.keys()) - excluded
+        for benchmark, variables in sorted(shared_groups, key=lambda group: (int(group[0][1:]), group[1])):
+            paths_1 = self.groups_keys_1[benchmark, variables]
+            paths_2 = self.groups_keys_2[benchmark, variables]
+            # Include only complete groups with the same seeds in both folders.
+            if len(paths_1) != seed_count or paths_1.keys() != paths_2.keys():
+                continue
+
+            differences = []
+            for seed in sorted(paths_1):
+                with paths_1[seed].open(encoding="utf-8") as file_1, paths_2[seed].open(encoding="utf-8") as file_2:
+                    first, second = json.load(file_1), json.load(file_2)
+                for field in ("initial_population", "evaluation_budget", "evaluations", "optimum_fitness", "target_error"):
+                    if first[field] != second[field]:
+                        raise ValueError(f"{benchmark}/{variables}/seed {seed}: mismatched {field}")
+                difference = second["best_error"] - first["best_error"]
+                if first["evaluations"] != first["evaluation_budget"] or not isfinite(difference):
+                    raise ValueError(f"{benchmark}/{variables}/seed {seed}: incomplete or invalid final error")
+                differences.append(difference)
+
+            # Differences are run 2 minus run 1, so a positive value favours run 1.
+            wins_1 = sum(value > 0 for value in differences)
+            wins_2 = sum(value < 0 for value in differences)
+            non_ties = wins_1 + wins_2
+            raw_p = 1.0
+            if non_ties:
+                # Double the smaller binomial tail to count equally extreme wins in either direction.
+                tail = sum(comb(non_ties, wins) for wins in range(min(wins_1, wins_2) + 1))
+                raw_p = min(1.0, 2 * tail / 2**non_ties)
+            rows.append({
+                "Function": benchmark,
+                "Variables": variables,
+                "Run 1 wins": wins_1,
+                "Run 2 wins": wins_2,
+                "Ties": seed_count - non_ties,
+                "Median paired difference": median(differences),
+                "Raw p-value": raw_p,
+            })
+
+        adjusted_values = self.holm_adjust([row["Raw p-value"] for row in rows])
+        for row, adjusted_p in zip(rows, adjusted_values):
+            row["Holm-adjusted p-value"] = adjusted_p
+            row["Significant winner"] = None
+            if adjusted_p <= self.SIGNIFICANCE_LEVEL:
+                first_won = row["Run 1 wins"] > row["Run 2 wins"]
+                row["Significant winner"] = self.run_name1 if first_won else self.run_name2
+
+        table = pd.DataFrame(rows, columns=columns).rename(columns={
+            "Run 1 wins": f"{self.run_name1} wins",
+            "Run 2 wins": f"{self.run_name2} wins",
+        })
+        table.to_csv(self.output_parent_folder / "statistical_significance.csv", index=False, na_rep="")
+        return table
+
     def make_covergence_graph(self):
         """Create one convergence image per benchmark."""
         runs = ((self.run_name1, self.groups_keys_1), (self.run_name2, self.groups_keys_2))
@@ -172,4 +252,5 @@ if __name__ == "__main__":
 
     rc = RunComparator(run_1, run_2)
     rc.make_solution_quality_table()
+    rc.make_significance_table()
     rc.make_covergence_graph()
