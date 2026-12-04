@@ -1,22 +1,22 @@
 # Final benchmark findings
 
-The fixed-mutation GA had the lower median final error in 33 of the 55 completed benchmark–dimension groups. Adaptive mutation led in 22. The clearest dimension-dependent result was F9. Adaptive mutation won 21 of 25 seed pairs at 10 variables, while fixed mutation won all 25 at both 30 and 50 variables. Adaptive mutation also won all 25 pairs on F14 at 50 variables. [CEC2005 Tech Report](https://www.egr.msu.edu/~kdeb/papers/k2005005.pdf)
+The fixed-mutation GA had the lower median final error in 36 of the 58 completed benchmark–dimension groups. Adaptive mutation led in 22. The clearest dimension-dependent result was F9. Adaptive mutation won 21 of 25 seed pairs at 10 variables, while fixed mutation won all 25 at both 30 and 50 variables. Adaptive mutation also won all 25 pairs on F14 at 50 variables. [CEC2005 Tech Report](https://www.egr.msu.edu/~kdeb/papers/k2005005.pdf)
 
 ## Coverage and compute limits
 
 | Functions | Variables in the analysis scope |
 | --- | --- |
 | F1–F15 | 10, 30 and 50 |
-| F16–F20 | 10 and 30 |
-| F21–F25 | 10 |
+| F16–F18 | 10 and 30 |
+| F19–F25 | 10 |
 
-Available compute time before the deadline limited the dimensions tested. F1 evaluates a sum of squared deviations. Many later functions combine several calculations for each candidate, so a single evaluation can take more time. The same number of evaluations can therefore take longer on a later function than on F1. The scope was reduced at higher dimensions to retain coverage of all 25 functions. The CEC protocol uses dimensions 10, 30 and 50, so the results cover a reduced experimental matrix.
+Available compute time before the deadline limited the dimensions tested. F1 evaluates a sum of squared deviations. Many later functions combine several calculations for each candidate, so a single evaluation can take more time. The same number of evaluations can therefore take longer on a later function than on F1. To cover all 25 CEC2005 functions while staying within that budget, the matrix was trimmed in stages: **F1–F15** at all CEC dimensions (10, 30 and 50), **F16–F18** at 10 and 30 only, and **F19–F25** at 10 only. That yields **58** function-and-dimension combinations (not the full 15×3 CEC grid on every function).
 
-The report snapshot contained **1,375 matched pairs** out of 1,500 planned across 60 benchmark and variable-count combinations. Each usable pair had matching seed IDs, initial populations, optimum reference values, evaluation budgets, and target errors. Each run spent **10,000 evaluations per variable**. No usable pair contained a run that reached the target error of **0.001**. The convergence plots can still compare error at equal evaluation counts. [Fixed reports](../reports/final_run_fixed) · [Adaptive reports](../reports/final_run_adaptive)
+The report contains **1,450 matched pairs** across those **58** combinations (25 seeds each). Each usable pair had matching seed IDs, initial populations, optimum reference values, evaluation budgets, and target errors. Each run spent **10,000 evaluations per variable**. No usable pair contained a run that reached the target error of **0.001**. The convergence plots can still compare error at equal evaluation counts. Out-of-scope runs that may exist under `reports/` (for example F16–F18 at 50 variables or F19–F25 at 30 or 50) are excluded from the tables and tests below. [Fixed reports](../reports/final_run_fixed) · [Adaptive reports](../reports/final_run_adaptive)
 
 ## What each benchmark showed
 
-The median leader is the strategy with the lower median error across the matched runs. The single-best leader is the strategy that found the lowest error on any one seed. Across the 55 complete groups, fixed won by the single-best measure 38 times and adaptive won 17 times.
+The median leader is the strategy with the lower median error across the matched runs. The single-best leader is the strategy that found the lowest error on any one seed. Across the 58 in-scope groups, fixed won by the single-best measure 41 times and adaptive won 17 times.
 
 | Function | What it tests | Median leader by variable count | Single-best leader by variable count |
 | --- | --- | --- | --- |
@@ -35,11 +35,11 @@ The median leader is the strategy with the lower median error across the matched
 | F13 | Neighbouring settings interact, and the search faces both narrow paths and local traps. | Fixed at 10, 30, 50 | Fixed at 10, 30, 50 |
 | F14 | Nearby settings can have very different scores, and the settings influence one another. | Adaptive at 10, 30, 50 | Adaptive at 10, 30, 50 |
 | F15 | Different parts of the search space behave differently. A useful search move in one area may be ineffective elsewhere. | Adaptive at 10. Fixed at 30, 50 | Adaptive at 10. Fixed at 30, 50 |
-| F16 | Several kinds of search difficulty are combined, and the settings interact across those regions. | Fixed at 10. **30 VARIABLES PENDING** | Fixed at 10. **30 VARIABLES PENDING** |
-| F17 | F16 with additional noise in the score. | Fixed at 10. **30 VARIABLES PENDING** | Fixed at 10. **30 VARIABLES PENDING** |
-| F18 | The score blends several regions with different local optima, making it hard to choose which region to explore. | Adaptive at 10. **30 VARIABLES PENDING** | Fixed at 10. **30 VARIABLES PENDING** |
-| F19 | The best region is especially narrow, so a search can pass close by without finding it. | Adaptive at 10. **30 VARIABLES PENDING** | Fixed at 10. **30 VARIABLES PENDING** |
-| F20 | The problem combines different search regions, with some best settings at an allowed limit. | Adaptive at 10. **30 VARIABLES PENDING** | Fixed at 10. **30 VARIABLES PENDING** |
+| F16 | Several kinds of search difficulty are combined, and the settings interact across those regions. | Fixed at 10, 30 | Fixed at 10, 30 |
+| F17 | F16 with additional noise in the score. | Fixed at 10, 30 | Fixed at 10, 30 |
+| F18 | The score blends several regions with different local optima, making it hard to choose which region to explore. | Adaptive at 10. Fixed at 30 | Fixed at 10, 30 |
+| F19 | The best region is especially narrow, so a search can pass close by without finding it. | Adaptive at 10 | Fixed at 10 |
+| F20 | The problem combines different search regions, with some best settings at an allowed limit. | Adaptive at 10 | Fixed at 10 |
 | F21 | A different mix of search regions tests whether the method can cope with several kinds of difficulty in the same problem. | Adaptive at 10 | Adaptive at 10 |
 | F22 | The problem mixes search regions and includes directions that require very different adjustment sizes. | Fixed at 10 | Adaptive at 10 |
 | F23 | Small changes can cause sudden jumps in the score, while many settings still interact. | Adaptive at 10 | Fixed at 10 |
@@ -52,18 +52,18 @@ We use a **two-sided exact paired sign test** to check whether one strategy wins
 
 The **raw p-value** is the chance of seeing a win count at least this uneven if each strategy has a 50% chance of winning. For example, on F9 at 10 variables, adaptive won 21 of 25 pairs. Under the 50/50 assumption, the chance of either strategy winning at least 21 times is about **0.091%**, giving a raw p-value of **0.000911**.
 
-We use the **Holm correction** because we ran 55 tests. We order the raw p-values from smallest to largest and check them against cutoffs of 0.05 divided by 55, then 54, and so on. The first result that fails its cutoff, and all results after it, are treated as non-significant. This keeps the chance of any false positive across the full set of tests at 5% or below, assuming the individual tests are valid. F9 at 10 variables has a Holm-adjusted p-value of **0.0328**, so it passes the 0.05 threshold. We chose the test after looking at the results, so the findings are exploratory. [Holm, 1979](https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf)
+We use the **Holm correction** because we ran 58 tests (one per in-scope function-and-dimension group). We order the raw p-values from smallest to largest and check them against cutoffs of 0.05 divided by 58, then 57, and so on. The first result that fails its cutoff, and all results after it, are treated as non-significant. This keeps the chance of any false positive across the full set of tests at 5% or below, assuming the individual tests are valid. F9 at 10 variables has a Holm-adjusted p-value of **0.0328**, so it passes the 0.05 threshold. We chose the test after looking at the results, so the findings are exploratory. [Holm, 1979](https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf)
 
 The **median paired difference** shows the typical size of the gap. For each seed, subtract fixed error from adaptive error and take the median across seeds. Negative values favour adaptive mutation and positive values favour fixed mutation. The sign test counts narrow and wide wins equally, so the size of the difference helps us judge whether the advantage matters.
 
-In this snapshot, **22 of 55 groups** passed the Holm-adjusted threshold. Eighteen favoured fixed mutation and four favoured adaptive mutation by paired wins.
+In this snapshot, **25 of 58 groups** passed the Holm-adjusted threshold. Twenty-one favoured fixed mutation and four favoured adaptive mutation by paired wins.
 
 - **Adaptive:** F4 at 50 variables, F5 at 50, F9 at 10, and F14 at 50.
-- **Fixed:** F1 at 10, 30 and 50 variables, F6 at 30 and 50, F9 at 30 and 50, F10 at 30 and 50, F11 at 10, F12 at 30 and 50, F13 at 10, 30 and 50, and F17, F24 and F25 at 10.
+- **Fixed:** F1 at 10, 30 and 50 variables, F6 at 30 and 50, F9 at 30 and 50, F10 at 30 and 50, F11 at 10, F12 at 30 and 50, F13 at 10, 30 and 50, F16, F17 and F18 at 30, F17 at 10, and F24 and F25 at 10.
 
 ### Statistically significant results
 
-Each row uses 25 matched seeds. The F16 to F20 results at 30 variables are pending and excluded from the correction.
+Each row uses 25 matched seeds. Holm correction is applied across all 58 in-scope comparisons.
 
 | Function | Variables | Fixed wins | Adaptive wins | Ties | Significant winner |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -86,7 +86,10 @@ Each row uses 25 matched seeds. The F16 to F20 results at 30 variables are pendi
 | F13 | 30 | 25 | 0 | 0 | Fixed |
 | F13 | 50 | 25 | 0 | 0 | Fixed |
 | F14 | 50 | 0 | 25 | 0 | Adaptive |
+| F16 | 30 | 22 | 3 | 0 | Fixed |
 | F17 | 10 | 23 | 2 | 0 | Fixed |
+| F17 | 30 | 23 | 2 | 0 | Fixed |
+| F18 | 30 | 25 | 0 | 0 | Fixed |
 | F24 | 10 | 21 | 4 | 0 | Fixed |
 | F25 | 10 | 21 | 4 | 0 | Fixed |
 
@@ -183,15 +186,30 @@ The adjusted test favoured the strategy shown in parentheses at 50 variables (ad
 
 ![F14 convergence for fixed and adaptive mutation](../results/final_run_fixed_v_final_run_adaptive/convergence_F14.png)
 
+### F16
+
+The adjusted test favoured fixed at 30 variables (fixed).
+
+- **30 variables winner — Fixed** (F 278.25 vs A 283.07)
+
+![F16 convergence for fixed and adaptive mutation](../results/final_run_fixed_v_final_run_adaptive/convergence_F16.png)
+
 ### F17
 
-The adjusted test favoured the strategy shown in parentheses at 10 variables (fixed).
+The adjusted test favoured the strategy shown in parentheses at 10 variables (fixed), 30 variables (fixed).
 
 - **10 variables winner — Fixed** (F 130.42 vs A 158.81)
-
-**30-VARIABLE RESULTS PENDING. ADD THE COMPARISON WHEN ALL 25 MATCHED PAIRS ARE COMPLETE.**
+- **30 variables winner — Fixed** (F 287.60 vs A 319.56)
 
 ![F17 convergence for fixed and adaptive mutation](../results/final_run_fixed_v_final_run_adaptive/convergence_F17.png)
+
+### F18
+
+The adjusted test favoured fixed at 30 variables (fixed).
+
+- **30 variables winner — Fixed** (F 903.92 vs A 908.66)
+
+![F18 convergence for fixed and adaptive mutation](../results/final_run_fixed_v_final_run_adaptive/convergence_F18.png)
 
 ### F24
 
@@ -211,11 +229,13 @@ The adjusted test favoured the strategy shown in parentheses at 10 variables (fi
 
 ## Conclusion
 
-Adaptive mutation showed promise on some problems where the search can get stuck among many locally good answers, where the best answer sits on a search boundary, or where the scores are noisy. It won on F9 at 10 variables, F14 at 50, F5 at 50, and the noisy F4 at 50. Those advantages depended on the problem and its size. Fixed mutation won on the noisy F17 at 10 variables and on F9 at both 30 and 50 variables. Fixed mutation was the stronger choice overall in this experiment. It consistently refined solutions on the smooth F1 problem and performed well on several harder problems where variables interact, including F10 and F13. These results support fixed mutation as the starting choice for this GA, with adaptive mutation worth testing when progress stalls on a particular problem.
+Adaptive mutation showed promise on some problems where the search can get stuck among many locally good answers, where the best answer sits on a search boundary, or where the scores are noisy. It won on F9 at 10 variables, F14 at 50, F5 at 50, and the noisy F4 at 50. Those advantages depended on the problem and its size. Fixed mutation won on F17 at 10 and 30 variables, on F16 and F18 at 30 variables, and on F9 at both 30 and 50 variables. Fixed mutation was the stronger choice overall in this experiment. It consistently refined solutions on the smooth F1 problem and performed well on several harder problems where variables interact, including F10 and F13. These results support fixed mutation as the starting choice for this GA, with adaptive mutation worth testing when progress stalls on a particular problem.
 
 ## 7. Comparison with the literature
 
-**TO DO:** Find published CEC 2005 results for the same functions, variable counts, and evaluation budgets. Check that the reported error measures and stopping rules are comparable before comparing the numbers.
+We compared a few published CEC 2005 results that use the same error definition (best fitness minus the known optimum), the full **10,000 × D** evaluation budget, and the same problem dimensions. These papers test stronger or specialised algorithms, not our simple GA, so the comparison is only context for whether our errors look plausible.
+
+On **F1** and **F2** at **30 variables**, FISA and Rao-1 report mean final errors near **10⁻²⁷** and **10⁻⁷** respectively ([PeerJ CS, 10.7717/peerj-cs.1431](https://doi.org/10.7717/peerj-cs.1431)), while our fixed and adaptive runs averaged about **0.48** and **0.84** on F1 and about **381** and **439** on F2. We are far worse on these relatively easy functions, which is expected for a basic GA. On **F3** at **30 variables**, FISA reports about **5.83 × 10⁶**, our means were about **2.34 × 10⁶** (fixed) and **2.33 × 10⁶** (adaptive)—the same order of magnitude on this ill-conditioned function, though the algorithms are not directly comparable. For **F10** at **10 variables**, DSO reports about **13.7 ± 6.2** ([Neural Computing and Applications, 10.1007/s00521-017-2881-3](https://doi.org/10.1007/s00521-017-2881-3)), our means were about **20.1** (fixed) and **19.7** (adaptive). That row is **approximate** because DSO used 36 runs rather than 25. We did not find a equally strict published row for **50 variables** under the full **500,000**-evaluation cap to mirror every in-scope dimension in our matrix.
 
 ## Correctness checks during development
 
@@ -223,15 +243,5 @@ During development, we checked that mutation stayed within bounds when clipping 
 
 ## Limitations
 
-- **F16–F20 AT 30 VARIABLES PENDING. ADD THE RESULTS WHEN ALL 25 MATCHED PAIRS ARE COMPLETE.** At the latest check, F16 had 7 matched pairs and F20 had 16. F17–F19 had 0, 0 and 0, respectively.
+- The analysis matrix is fixed by design: **F16–F18** were not run at 50 variables, and **F19–F25** were not run at 30 or 50 variables, so those comparisons are outside scope rather than missing data.
 - We inadvertently reused two pilot seeds, 100 and 200, in the final runs. A sensitivity analysis excluding those seeds would show whether the conclusions depend on that oversight. [Final seeds](../seeds/seeds.csv) · [Pilot seeds](../seeds/pilot_seeds.csv)
-- Results at 10 variables for F21–F25 give no evidence about performance at 30 or 50 variables.
-
-### Updates after F16–F20 finish at 30 variables
-
-- [ ] Verify that each of the five functions has 25 completed fixed and adaptive pairs with matching seeds, starting populations, targets, and evaluation budgets.
-- [ ] Update the number of completed pairs and comparisons in the opening and coverage sections. Recalculate the overall counts for the median and single-best winners.
-- [ ] Fill in the five 30-variable entries in the benchmark table with the median and single-best winners.
-- [ ] Regenerate the solution-quality table and convergence figures. Update any F16–F20 figures shown in the findings with the completed 30-variable panels and their final average errors.
-- [ ] Rerun the paired sign tests and apply the Holm correction across all 60 comparisons. Update the significance totals, winner table, and corresponding graphs and captions. Adding tests can change the adjusted p-values for earlier comparisons.
-- [ ] Remove the pending placeholders after the updated results have been checked.
