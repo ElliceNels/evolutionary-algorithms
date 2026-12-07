@@ -266,6 +266,45 @@ The experiments use quantum-inspired differential evolution, so the findings may
 - **Direct Connection to *Your* Project:**
 - This paper provides supporting evidence that changing mutation strength can affect convergence and solution quality. Its experiments that test the mutation rule separately from the monitoring framework also help show how individual changes can be evaluated. It encourages us to define our adaptive strategy clearly and distinguish a preset schedule from a rule that responds to progress or diversity. It also supports measuring computational effort alongside convergence, so we can judge whether any improvement justifies the extra work involved.
 
+### Paper 16: Fully Informed Search Algorithm / Ghasemi et al. (2023)
+
+- **Full IEEE/APA Citation:**
+Ghasemi, M., Rahimnejad, A., Akbari, E., Rao, R. V., Trojovský, P., Trojovská, E., & Gadsden, S. A. (2023). A new metaphor-less simple algorithm based on Rao algorithms: a Fully Informed Search Algorithm (FISA). PeerJ Computer Science, 9, e1431. https://doi.org/10.7717/peerj-cs.1431
+- **Why did you select this paper?**
+Provides published results on the CEC 2005 benchmark functions, allowing comparison with our fixed and adaptive mutation GA under similar experimental conditions.
+- **Key Findings & Methodology:**
+The authors propose FISA, an optimisation algorithm based on the original Rao algorithms. They evaluate its performance using the CEC 2005 benchmark suite and compare it with existing optimisation algorithms. The results used in our comparison show that FISA and Rao-1 achieve considerably lower errors on F1 and F2, while our GA achieves results of a similar order of magnitude to FISA on F3.
+- **Limitations/Weaknesses Identified:**
+FISA and Rao-1 use different search mechanisms from conventional GAs. Differences in performance cannot therefore be attributed to mutation strategy alone. The paper does not directly investigate fixed versus adaptive mutation within a GA.
+- **Direct Connection to *Your* Project:**
+Provides an external reference for evaluating the final solution quality achieved by our GA on the CEC 2005 benchmark.
+
+### Paper 17: Drone Squadron Optimisation / de Melo & Banzhaf (2018)
+
+- **Full IEEE/APA Citation:**
+de Melo, V. V., & Banzhaf, W. (2018). Drone Squadron Optimization: a novel self-adaptive algorithm for global numerical optimization. Neural Computing and Applications, 30, 3117–3144. https://doi.org/10.1007/s00521-017-2881-3
+- **Why did you select this paper?**
+Provides published benchmark results for a self-adaptive optimisation algorithm, allowing us to compare the solution quality of our GA with another approach to continuous optimisation.
+- **Key Findings & Methodology:**
+The authors propose Drone Squadron Optimisation (DSO), which adapts its search movement and perturbation mechanisms during optimisation. The algorithm uses feedback collected during the search to modify how candidate solutions are generated. For F10 at 10 dimensions, the reported mean error is approximately 13.7, compared with 20.1 and 19.7 for our fixed and adaptive mutation strategies respectively.
+- **Limitations/Weaknesses Identified:**
+DSO uses a different search mechanism from a conventional GA and adapts more than just mutation probability. Additionally, the published comparison uses 36 independent runs rather than the 25 used in our experiments, limiting direct comparability.
+- **Direct Connection to *Your* Project:**
+Provides an external reference for assessing our GA's performance on F10. It also demonstrates an alternative approach to adapting search behaviour during continuous optimisation.
+
+### Paper 18: Hybrid Real-Coded Genetic Algorithm / García-Martínez & Lozano (2005)
+
+- **Full IEEE/APA Citation:**
+García-Martínez, C., & Lozano, M. (2005). Hybrid real-coded genetic algorithms with female and male differentiation. IEEE Congress on Evolutionary Computation (CEC 2005). https://ieeexplore.ieee.org/document/1554778
+- **Why did you select this paper?**
+Provides published results for a real-coded GA using the same CEC 2005 benchmark suite and evaluation protocol as our project, making it a particularly relevant external comparison.
+- **Key Findings & Methodology:**
+The authors propose GL-50, a hybrid real-coded GA that combines global exploration with local refinement. The algorithm is evaluated using 25 independent runs and a maximum budget of 10,000 function evaluations per variable. At 10 dimensions, our GA achieves similar mean errors on F8 but considerably higher errors on F3 and F9 compared with GL-50.
+- **Limitations/Weaknesses Identified:**
+GL-50 combines multiple search mechanisms and crossover operators, making it more complex than our GA. Differences in performance cannot be attributed to mutation alone. The paper does not provide a controlled comparison of fixed and adaptive mutation probabilities.
+- **Direct Connection to *Your* Project:**
+Provides a relevant GA-based reference for evaluating our experimental results under matching benchmark dimensions, evaluation budgets and numbers of independent runs.
+
 ------------------------------------------------------------------------
 
 ## 4. Generative AI & Digital Tool Transparency Log
