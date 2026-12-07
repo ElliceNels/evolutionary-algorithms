@@ -24,9 +24,45 @@
 
 ## 2. Literature Review Methodology
 
-We started our literature review by creating a list of topics we needed to research, such as mutation strategies, benchmark functions and performance evaluation metrics. We then used Google Scholar and Science Direct to find relevant academic papers by searching for keywords related to each topic. For each paper, we first read the abstract to see whether it covered what we were looking for. If it seemed relevant, we examined the paper in more detail and decided whether it would be useful for our project. Papers that provided relevant information were added to our research journal, while those that did not were discarded.
+We began by identifying the areas we needed to understand before designing our experiments. Our research question was whether adaptive mutation improves the convergence speed and solution quality of a genetic algorithm compared with fixed mutation in continuous optimisation.
 
+We divided the literature search into nine topics and assigned responsibility between the two group members.
+
+| Research topic | Purpose | Researcher |
+|---|---|---|
+| Evolutionary algorithms for continuous optimisation | Understand GA operation, real-valued representations and common operators. | Ellice |
+| Mutation in genetic algorithms | Understand mutation operators and the effects of mutation strength. | Dawid |
+| Fixed versus adaptive mutation | Identify differences, advantages and disadvantages. | Dawid |
+| Adaptive mutation strategies | Investigate fitness-based, diversity-based and self-adaptive approaches. | Dawid |
+| Population diversity | Understand its measurement and connection to premature convergence. | Dawid |
+| Exploration versus exploitation | Understand how mutation affects searching new regions and refining solutions. | Dawid |
+| Benchmark optimisation functions | Identify suitable continuous problems with different search difficulties. | Ellice |
+| Performance evaluation and statistical testing | Identify measures of speed, quality, consistency and statistical significance. | Ellice |
+| Existing adaptive mutation experiments | Examine published findings, limitations and opportunities for further investigation. | Ellice |
 ------------------------------------------------------------------------
+This division allowed us to research different parts of the project and bring the findings together when making design decisions.
+
+### Search sources and search terms
+We used Google Scholar and ScienceDirect to identify academic literature. Searches were guided by the topic list and combined terms relating to genetic algorithms, mutation control, continuous optimisation, benchmarks and performance evaluation.
+
+The following table summarises the keyword areas that guided the searches. It is a reconstruction from our topic plan, rather than a complete record of the exact queries entered.
+
+Search area	Keywords and concepts
+| Search area | Keywords and concepts |
+|---|---|
+| GA fundamentals | Genetic algorithms; continuous optimisation; real-valued representation; selection; crossover; mutation |
+| Mutation operators | GA mutation; Gaussian mutation; uniform mutation; mutation strength |
+| Mutation control | Fixed mutation; adaptive mutation probability; adaptive step size; parameter control |
+| Adaptation signals | Fitness-based mutation; stagnation; population diversity; self-adaptation |
+| Search behaviour | Premature convergence; exploration; exploitation |
+| Benchmarks | Sphere; Rastrigin; Rosenbrock; CEC 2005; continuous optimisation benchmarks |
+| Evaluation | Convergence speed; function evaluations; solution error; repeated runs; statistical significance |
+
+We first read titles and abstracts to decide whether papers were relevant to one or more research topics. Promising papers were then examined in more detail, focusing on their methods, experimental conditions, findings and limitations. We did not require every retained paper to directly compare adaptive and fixed mutation in a GA. Reviews and conceptual papers were useful for definitions, while studies of other evolutionary algorithms contributed evaluation methods and supporting evidence. However, we distinguished these sources from experiments directly addressing our research question.
+
+Papers that did not contribute relevant background, evidence or design guidance were not taken forward. The literature provided starting points rather than a configuration we copied unchanged. Pilot testing showed that the original sigmoid rule increased mutation probability too quickly. As a result, we introduced a scaling factor and a lower mutation-probability bound, recording the change and its justification in the pivot log.
+
+Our process was a topic-led literature review, rather than a formal systematic review. Its main limitation is that the early searches were not fully logged, which limits reproducibility. We did not consistently record exact search dates, complete query strings, search filters or the total results returned. We therefore cannot provide reliable historical counts for these stages. The search results were sorted by revlance by default. The source evaluation log nevertheless records the selected literature, our assessment of its relevance and limitations, and how it influenced the system we built.
 
 ## 3. Critical Source Evaluation Log
 
@@ -296,5 +332,14 @@ Complete the code for the research and conduct the benchmark.
 Implemented a GA as per the design presented in our presentation, added both fixed mutation and adaptive mutation strategies and included the CEC 2005 landscape benchmark. 
 Conducted pilot testing to determine suitable initial parameters. 
 - **Key Insights / Discoveries:**
-- **Obstacles Encountered & How You Overcame Them:**
-- **Plan for Next Week:**
+- **Obstacles Encountered & How You Overcame Them:** Run time lengths for conducting pilot tests were quite significant. This required overnight runs of the pilot settings and shorter less run seeds. 
+- **Plan for Next Week:** Finalise final runs for analysis, conduct visual comparison and polish research and testing documentation
+
+### Week 07: Focus Area - Software/Documentation
+
+- **Activities Completed:**
+Completed final fixed and adaptive runs across various seeds and various dimensions. Documented the results and how statistical significance was determined. 
+- **Key Insights / Discoveries:**
+Later benchmarks require much more compute, due to their increasing complexity
+- **Obstacles Encountered & How You Overcame Them:** Run time lengths for conducting final runs were quite significant. This required overnight runs and a reduction of the testing scope.
+- **Plan for Next Week:** Finalise research journal
