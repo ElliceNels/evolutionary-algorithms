@@ -55,7 +55,7 @@ Search area	Keywords and concepts
 | Mutation control | Fixed mutation; adaptive mutation probability; adaptive step size; parameter control |
 | Adaptation signals | Fitness-based mutation; stagnation; population diversity; self-adaptation |
 | Search behaviour | Premature convergence; exploration; exploitation |
-| Benchmarks | Sphere; Rastrigin; Rosenbrock; CEC 2005; continuous optimisation benchmarks |
+| Benchmarks | CEC 2005; continuous optimisation benchmarks |
 | Evaluation | Convergence speed; function evaluations; solution error; repeated runs; statistical significance |
 
 We first read titles and abstracts to decide whether papers were relevant to one or more research topics. Promising papers were then examined in more detail, focusing on their methods, experimental conditions, findings and limitations. We did not require every retained paper to directly compare adaptive and fixed mutation in a GA. Reviews and conceptual papers were useful for definitions, while studies of other evolutionary algorithms contributed evaluation methods and supporting evidence. However, we distinguished these sources from experiments directly addressing our research question.
@@ -277,6 +277,9 @@ In line with academic integrity policies, any use of digital tools (AI search en
 | 20/11/2026 | ChatGPT | Brainstorming research topic | "We are working on an EA project where we investigate mutation rates in GAs, what could a potential research question be for this project?" | Assessed if the research question was relevant to our project and if it was feasible. |
 | 24/11/2026 | ChatGPT | Understanding technical concepts | "What is an adaptive mutation in evolutionary algorithms and how does it work" | Compared the output to the papers in our literature review (i.e. Kanwal et al. (2013)) |
 | 27/11/2026 | ChatGPT | Proofreading | "Review these notes and tell me if they clearly describe our project or if we're missing anything" | Compared with the project spec and as a group determined what is necessary/feasible/relevant to our project. |
+| 20/11/2026 | ChatGPT | Literature review support | “well explain the full paper to me first” | Compared the explanation with the paper, our reading notes and our understanding of the paper |
+| 25/11/2026 | ChatGPT | Research design support | “is that specific enough?” | Checked the reasoning against the CEC 2005 report and our project aims |
+| 26/11/2026 | ChatGPT | Presentation preparation | “shorten that more and remove the study names” | Checked that the shorter wording preserved the findings and limitations |
 
 ------------------------------------------------------------------------
 
