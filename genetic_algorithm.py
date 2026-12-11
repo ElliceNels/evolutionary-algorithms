@@ -17,7 +17,6 @@ class GeneticAlgorithm:
         self,
         crossover_rate: float,
         mutation_rate: float,
-        number_of_offspring: int,
         population_size: int,
         crossover_signal: int,
         chromosome_length: int,
@@ -41,7 +40,6 @@ class GeneticAlgorithm:
         self.adaptive_mutation = adaptive_mutation
         self.last_improvement_generation = 0
         self.previous_best_fitness = float("inf")
-        self.number_of_offspring = number_of_offspring
         self.population_size = population_size
         self.crossover_signal = crossover_signal
         self.chromosome_length = chromosome_length
@@ -196,7 +194,7 @@ class GeneticAlgorithm:
             offsprings = self._apply_crossover(parent1, parent2)
 
             # Apply mutation to offspring
-            for offspring in offsprings[:self.number_of_offspring]:
+            for offspring in offsprings:
 
                 mutated_offspring = self._apply_mutation(offspring)
 

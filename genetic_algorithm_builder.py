@@ -56,7 +56,6 @@ class GABuilder:
         return GeneticAlgorithm(
             config.crossover_rate,
             config.mutation_rate,
-            config.number_of_offspring,
             config.population_size,
             config.crossover_signal,
             chromosome_length,
