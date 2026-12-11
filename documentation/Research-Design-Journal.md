@@ -309,8 +309,6 @@ Provides a relevant GA-based reference for evaluating our experimental results u
 
 ## 4. Generative AI & Digital Tool Transparency Log
 
-In line with academic integrity policies, any use of digital tools (AI search engines, LLMs, translation, or advanced editing software) to support your research process must be declared below. **Note: Using AI to write your final text from scratch is prohibited. Using tools for brainstorming, search, or copy-editing must be documented.**
-
 | Date | Tool Used (e.g., ChatGPT, Elicit, Claude) | Task Performed (e.g., Literature search, refining a sentence, brainstorming variables) | The Exact Prompt or Input Query Used | How you critically evaluated/modified the output before using it |
 |:--------------|:--------------|:--------------|:--------------|:--------------|
 | 20/11/2026 | ChatGPT | Brainstorming research topic | "We are working on an EA project where we investigate mutation rates in GAs, what could a potential research question be for this project?" | Assessed if the research question was relevant to our project and if it was feasible. |
@@ -381,7 +379,7 @@ Conducted pilot testing to determine suitable initial parameters.
 
 - **Activities Completed:**
 Completed final fixed and adaptive runs across various seeds and various dimensions. Documented the results and how statistical significance was determined. 
+Finalised research journal
 - **Key Insights / Discoveries:**
 Later benchmarks require much more compute, due to their increasing complexity
 - **Obstacles Encountered & How You Overcame Them:** Run time lengths for conducting final runs were quite significant. This required overnight runs and a reduction of the testing scope.
-- **Plan for Next Week:** Finalise research journal
