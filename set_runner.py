@@ -1,5 +1,5 @@
 import json
-from csv import DictReader
+from csv import DictReader, Error as CSVError
 from pathlib import Path
 from secrets import token_hex
 from config import Config
@@ -45,7 +45,7 @@ class SetRunner:
             return False
 
         try:
-            with path.open("r", encoding="utf-8") as file:
+            with path.open(encoding="utf-8") as file:
                 report = json.load(file)
 
             expected_budget = (
@@ -78,13 +78,16 @@ class SetRunner:
     @staticmethod
     def _load_seeds(path: Path) -> list[int]:
 
-        with path.open(encoding="utf-8-sig", newline="") as file:
-            rows = DictReader(file)
-
-            if rows.fieldnames != ["seed"]:
-                raise ValueError(f"{path} must contain a single 'seed' column")
-
-            seeds = [int(row["seed"]) for row in rows]
+        try:
+            with path.open(encoding="utf-8-sig", newline="") as file:
+                rows = DictReader(file)
+                if rows.fieldnames != ["seed"]:
+                    raise ValueError("Expected a single 'seed' column")
+                seeds = [int(row["seed"]) for row in rows]
+        except OSError as exc:
+            raise OSError(f"Could not read seed file {path}: {exc}") from exc
+        except (CSVError, TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid seed file {path}: {exc}") from exc
 
         if not seeds or len(seeds) != len(set(seeds)):
             raise ValueError(f"{path} must contain a nonempty list of distinct seeds")
@@ -94,8 +97,16 @@ class SetRunner:
     @staticmethod
     def _load_config(file_path: str) -> Config:
 
-        with open(file_path, "r", encoding="utf-8") as file:
-            config_data = json.load(file)
+        try:
+            with open(file_path, encoding="utf-8") as file:
+                config_data = json.load(file)
+        except OSError as exc:
+            raise OSError(f"Could not read config file {file_path}: {exc}") from exc
+        except ValueError as exc:
+            raise ValueError(f"Invalid config file {file_path}: {exc}") from exc
+
+        if not isinstance(config_data, dict):
+            raise ValueError(f"Config file {file_path} must contain a JSON object")
 
         return Config(**config_data)
 
