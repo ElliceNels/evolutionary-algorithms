@@ -40,18 +40,26 @@ class RunComparator:
             raise ValueError(f"No run reports found in {run_folder}")
         return groups
 
+    @staticmethod
+    def _read_report(path):
+        try:
+            with path.open(encoding="utf-8") as file:
+                report = json.load(file)
+        except OSError as exc:
+            raise OSError(f"Could not read report {path}: {exc}") from exc
+        except ValueError as exc:
+            raise ValueError(f"Invalid report {path}: {exc}") from exc
+        if not isinstance(report, dict):
+            raise ValueError(f"Report {path} must contain a JSON object")
+        return report
+
     def _load_group_values(self, groups, benchmark, variable_count):
         """Load all reports for a given benchmark and variable count."""
         group = (benchmark, variable_count)
         if group not in groups:
             raise ValueError(f"No reports found for {benchmark} with {variable_count} genes")
 
-        reports = []
-        for seed, path in groups[group].items():
-            with open(path, "r", encoding="utf-8") as file:
-                report = json.load(file)
-                reports.append(report)
-        return reports
+        return [self._read_report(path) for path in groups[group].values()]
 
     def get_group_stats(self, benchmark, variable_count):
         """Return summary statistics for a given benchmark and variable count from both run folders."""
@@ -169,8 +177,8 @@ class RunComparator:
 
             differences = []
             for seed in sorted(paths_1):
-                with paths_1[seed].open(encoding="utf-8") as file_1, paths_2[seed].open(encoding="utf-8") as file_2:
-                    first, second = json.load(file_1), json.load(file_2)
+                first = self._read_report(paths_1[seed])
+                second = self._read_report(paths_2[seed])
                 for field in ("initial_population", "evaluation_budget", "evaluations", "optimum_fitness", "target_error"):
                     if first[field] != second[field]:
                         raise ValueError(f"{benchmark}/{variables}/seed {seed}: mismatched {field}")
